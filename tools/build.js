@@ -90,7 +90,7 @@ const job = (files, o) => { JOBS.push({ files, o }); return JOBS.length - 1; };
     const ckOf = (t, lg) => {
       const ck = { probes: (t.probes || defProbes).map(p => tx(p, lg)) };
       if (t.steps) ck.steps = JSON.parse(tx(JSON.stringify(t.steps), lg));
-      for (const k of ['widths', 'settle', 'timeout']) if (t[k] !== undefined) ck[k] = t[k];
+      for (const k of ['widths', 'settle', 'timeout', 'confirm']) if (t[k] !== undefined) ck[k] = t[k];
       if (t.prompts) ck.prompts = t.prompts.map(p => tx(pickT(p, lg), lg));
       if (t.storage) ck.storage = JSON.parse(tx(JSON.stringify(t.storage), lg));
       if (t.valid) ck.valid = true;
@@ -150,11 +150,11 @@ const job = (files, o) => { JOBS.push({ files, o }); return JOBS.length - 1; };
                     const files = filesOf(t.files, t, lg); for (const f in files) files[f] = solOf(files[f]);
                     o.files = files; o.main = t.main || mainOf(files);
                     const ck = ckOf(t, lg); const read = t.read || (LANG === 'js' ? 'console' : 'text'); ck.probes = [read];
-                    if (t.steps || t.prompts || t.storage) o.ck = Object.assign({}, ck);
+                    if (t.steps || t.prompts || t.storage || t.confirm !== undefined) o.ck = Object.assign({}, ck);
                     const j = job(files, ck);
                     AFTER.push(() => {
                       const r = RES[j]; if (!r.ok) { P(w, 'out: page does not run'); seal(); return; }
-                      let shown = norm(r.out[read]);
+                      let shown = norm(String(r.out[read] == null ? '' : r.out[read]).replace(/^\[(prompt|confirm)\].*(\n|$)/gm, ''));
                       if (t.map) shown = norm(t.map(shown));
                       if (process.env.SHOWOUT) console.log('  [' + lg + '] ' + String(pickT(t.q, lg)).replace(/<[^>]+>/g, '').slice(0, 40) + ' => ' + JSON.stringify(shown));
                       if (!shown) P(w, 'out: empty value');

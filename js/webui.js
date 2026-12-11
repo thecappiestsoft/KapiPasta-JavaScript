@@ -165,6 +165,7 @@ function ckInfo(ck) {
   if (!ck) return '';
   const L = [];
   if (ck.steps && ck.steps.length) L.push('🧪 ' + tr('testSteps', { s: ck.steps.map(stepText).join(' → ') }));
+  if (ck.confirm === false) L.push('💬 ' + tr('confirmNo'));
   if (ck.prompts && ck.prompts.length) L.push('💬 ' + tr('prompts', { p: ck.prompts.map(p => `<code>${esc(p)}</code>`).join(', ') }));
   if (ck.widths && ck.widths.length > 1) L.push('📐 ' + tr('widths', { w: ck.widths.map(w => w + ' px').join(', ') }));
   if (ck.storage && Object.keys(ck.storage).length) L.push('💾 localStorage: <code>' + esc(JSON.stringify(ck.storage)) + '</code>');

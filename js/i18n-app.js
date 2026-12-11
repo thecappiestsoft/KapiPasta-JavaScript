@@ -8,6 +8,7 @@ Object.assign(WORDS, {
             en: { ch: 'Forest district', les: 'Trail', lv: ['Acorn', 'Seedling', 'Young forest', 'Assistant ranger', 'Forester', 'Forest guard', 'Ranger', 'Chief ranger', 'Master of the woods', 'Golden Oak of JS'] } },
 });
 Object.assign(UI.pl, {
+  confirmNo: 'w oknie confirm test klika „Anuluj”',
   appShort: 'JS', tagline: 'JavaScript z kapibarą Kapi – od pierwszej zmiennej do egzaminu INF.03',
   intro: 'Jestem Kapi <i class=cpy></i> i nauczę Cię <b>JavaScriptu</b>: od zmiennych, warunków, pętli i funkcji, przez tablice, napisy i obiekty, po obsługę strony (DOM), zdarzenia, sprawdzanie formularzy, localStorage, timery i fetch – wszystko pod egzamin <b>INF.03</b>. Twoje skrypty działają w prawdziwej przeglądarce, a konsola pokazuje wszystko jak w Chrome.',
   th_detektyw: 'Detektyw', th_detektywd: 'Biuro detektywistyczne Kapi – poszlaki, przesłuchania, szyfry i kartoteki podejrzanych',
@@ -18,6 +19,7 @@ Object.assign(UI.pl, {
   tips: ['Zmienne deklaruj przez let i const – nie przez var.', 'Porównuj przez === (bez zamiany typów).', 'console.log() to najlepszy przyjaciel przy szukaniu błędu.', 'Wartości z pól formularza są napisami – zamień je na liczby: Number(…).', 'document.querySelector() zwraca pierwszy pasujący element albo null.', 'Zdarzenia podpinaj przez addEventListener.', 'W formularzu wywołaj e.preventDefault(), żeby strona się nie przeładowała.', 'Tablice mają length, a indeksy liczymy od 0.', 'localStorage przechowuje tylko napisy – obiekty zapisuj przez JSON.stringify.', 'Czytaj komunikat błędu w konsoli – podaje plik i numer linii.'],
 });
 Object.assign(UI.en, {
+  confirmNo: 'in the confirm dialog the test clicks “Cancel”',
   appShort: 'JS', tagline: 'JavaScript with Kapi the capybara – from the first variable to the INF.03 exam',
   intro: 'I am Kapi <i class=cpy></i> and I will teach you <b>JavaScript</b>: variables, conditions, loops and functions, arrays, strings and objects, then the page (DOM), events, form validation, localStorage, timers and fetch – all for the <b>INF.03</b> exam. Your scripts run in a real browser and the console works like Chrome’s.',
   th_detektyw: 'Detective', th_detektywd: 'Kapi’s detective agency – clues, interviews, ciphers and suspect files',
