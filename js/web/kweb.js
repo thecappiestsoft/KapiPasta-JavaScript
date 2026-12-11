@@ -143,9 +143,11 @@ function HOOK(cfg) {
   try { Object.defineProperty(W, 'sessionStorage', { value: mkStore({}), configurable: true }); } catch (e) { }
   /* pliki projektu przez fetch */
   const FILES = cfg.files || {};
+  W.__kwPend = 0;
   W.fetch = (url, o) => new Promise((res, rej) => {
     const n = String(url).replace(/^\.?\//, '').replace(/[?#].*$/, '');
-    const later = f => (W.__kwReal ? W.__kwReal.setTimeout(f, 1) : setTimeout(f, 1));
+    W.__kwPend++; W.__kwNet = (W.__kwNet || 0) + 1;
+    const later = f => (W.__kwReal ? W.__kwReal.setTimeout : setTimeout)(() => { W.__kwPend--; f(); }, 1);
     if (FILES[n] === undefined) { later(() => rej(new TypeError('Failed to fetch'))); LOG.push({ k: 'error', s: 'GET ' + url + ' 404 (Not Found)' }); return; }
     const type = /\.json$/i.test(n) ? 'application/json' : /\.html?$/i.test(n) ? 'text/html' : 'text/plain';
     later(() => res(new Response(FILES[n], { status: 200, headers: { 'Content-Type': type } })));
@@ -283,9 +285,12 @@ function RUNNER(cfg) {
     for (let i = 0; i < 60 && D.body && !D.body.getClientRects().length; i++) await wait(16);
     for (let i = 0; i < 60 && [...D.images].some(im => !im.complete); i++) await wait(16);   // obrazy (data:) muszą się wczytać przed pomiarem układu
     adv(0); await wait(0); adv(0);
-    for (const s of cfg.steps || []) await step(s);
+    // zapytania fetch (pliki projektu) kończą się w prawdziwym czasie – czekamy na nie po starcie i po każdym kroku
+    const net = async () => { for (let i = 0; i < 200 && W.__kwPend > 0; i++) await wait(10); if (W.__kwNet) { await wait(25); adv(0); await wait(5); adv(0); } };
+    await net();
+    for (const s of cfg.steps || []) { await step(s); await net(); }
     if (cfg.settle) adv(cfg.settle);
-    await wait(0);
+    await wait(0); await net();
     const probes = cfg.probes || ['text'];
     const out = {}; for (const p of probes) { try { out[p] = probe(p); } catch (e) { out[p] = 'ERR ' + e.name; } }
     send({ type: 'result', out, log: W.__kwLog.slice(-200), errs: W.__kwErrs, text: nrm(D.body ? D.body.innerText : ''), title: D.title });
